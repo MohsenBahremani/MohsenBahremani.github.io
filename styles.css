@@ -231,6 +231,18 @@ main {
   border-left: 3px solid var(--accent);
 }
 
+.result-kicker {
+  display: inline-block;
+  margin-right: 0.55rem;
+  padding: 0.08rem 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
 .flow {
   margin: 0 0 1.5rem;
   padding: 1rem 1.1rem;
