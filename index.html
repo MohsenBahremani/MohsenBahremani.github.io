@@ -44,12 +44,13 @@
       <p class="eyebrow">Secure AI systems</p>
       <h1>Mohsen Bahremani</h1>
       <p class="lede">
-        I build gateways, policies, audit trails, and detection content that make
+        Gateways, policies, audit trails, and detection content that make
         LLM traffic safer and more visible.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/MohsenBah/AIWall">View AIWall</a>
-        <a class="btn btn-ghost" href="https://github.com/MohsenBah">GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/mohsenba">LinkedIn</a>
+        <a class="btn btn-ghost" href="mailto:Mohsen.Bahremani@proton.me">Email</a>
       </div>
     </section>
 
@@ -59,11 +60,25 @@
         <span>Primary project</span>
       </div>
       <h2>AIWall</h2>
+      <p class="result-line">
+        OpenAI-compatible proxy · secret scanning · policy · audit · agent guardrails · cost tracking
+      </p>
       <p class="section-intro">
         A self-hosted <strong>AI security gateway</strong> for developers and teams.
-        Sits between your apps and AI providers — visibility, policy, secret scanning,
-        and agent guardrails on infrastructure you control.
+        Sits between your apps and AI providers — visibility and controls on infrastructure you own.
       </p>
+
+      <figure class="flow" aria-label="How AIWall sits in the path">
+        <div class="flow-track">
+          <span>Apps / agents</span>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-emphasis">AIWall</span>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <span>Providers</span>
+        </div>
+        <figcaption class="flow-caption mono">policy · scan · audit · alert</figcaption>
+      </figure>
+
       <ul class="capability-list">
         <li>OpenAI-compatible proxy for clients, scripts, and coding tools</li>
         <li>Secret scanning before prompts reach a provider</li>
@@ -85,11 +100,29 @@
         <span>Portfolio</span>
       </div>
       <h2>MedSecLab</h2>
+      <p class="result-line">
+        6 attack classes detected · 2 gaps found &amp; closed · 10 Wazuh rules · 14 CI case-groups
+      </p>
       <p class="section-intro">
         Reference architecture for securing clinical AI end-to-end —
-        <span class="mono inline-flow">attack → gateway → audit → SIEM → dashboard</span> —
         built and tested on synthetic healthcare data only.
       </p>
+
+      <figure class="flow" aria-label="MedSecLab pipeline">
+        <div class="flow-track">
+          <span>Attack</span>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <span>Gateway</span>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <span>Audit</span>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <span>SIEM</span>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <span class="flow-emphasis">Dashboard</span>
+        </div>
+        <figcaption class="flow-caption mono">MITRE ATLAS · STRIDE · HIPAA · OWASP LLM</figcaption>
+      </figure>
+
       <ul class="capability-list">
         <li>Hardened FastAPI gateway with RAG, PHI de-identification, and structured audit logging</li>
         <li>10 Wazuh detection rules mapped to MITRE ATLAS, plus 3 Grafana dashboards</li>
@@ -142,9 +175,14 @@
         <span>Contact</span>
       </div>
       <h2>Get in touch</h2>
-      <p class="section-intro">Open to conversations about secure AI systems, LLM gateways, and detection engineering.</p>
+      <p class="section-intro">
+        Open to conversations about secure AI systems, LLM gateways, and detection engineering.
+      </p>
+      <p class="contact-primary">
+        <a class="btn btn-primary" href="mailto:Mohsen.Bahremani@proton.me">Mohsen.Bahremani@proton.me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/mohsenba">LinkedIn</a>
+      </p>
       <div class="contact-row">
-        <a href="https://www.linkedin.com/in/mohsenba">LinkedIn</a>
         <a href="https://github.com/MohsenBah">GitHub</a>
         <a href="https://medium.com/@m.bahremani">Medium</a>
         <a href="https://t.me/mohsenread">Telegram</a>
