@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mohsen Bahremani — Secure AI Systems</title>
+  <meta name="description" content="Mohsen Bahremani builds AI security gateways, LLM guardrails, and detection content. Creator of AIWall and MedSecLab." />
+  <meta name="theme-color" content="#0c1219" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="mark" href="/">MB</a>
+    <nav class="nav">
+      <a href="#aiwall">AIWall</a>
+      <a href="#medseclab">MedSecLab</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Secure AI systems</p>
+      <h1>Mohsen Bahremani</h1>
+      <p class="lede">
+        I build gateways, policies, audit trails, and detection content that make
+        LLM traffic safer and more visible.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/MohsenBah/AIWall">View AIWall</a>
+        <a class="btn btn-ghost" href="https://github.com/MohsenBah">GitHub</a>
+      </div>
+    </section>
+
+    <section id="aiwall" class="section project">
+      <div class="section-label">
+        <span class="mono">01</span>
+        <span>Primary project</span>
+      </div>
+      <h2>AIWall</h2>
+      <p class="section-intro">
+        A self-hosted <strong>AI security gateway</strong> for developers and teams.
+        Sits between your apps and AI providers — visibility, policy, secret scanning,
+        and agent guardrails on infrastructure you control.
+      </p>
+      <ul class="capability-list">
+        <li>OpenAI-compatible proxy for clients, scripts, and coding tools</li>
+        <li>Secret scanning before prompts reach a provider</li>
+        <li>YAML policies — allow, warn, block, or redact — with a control panel</li>
+        <li>Agent tool guardrails (risky shell/file actions → approve/deny)</li>
+        <li>Privacy-preserving audit log and cost tracking</li>
+        <li>Alerts via Telegram, webhook, or ntfy</li>
+      </ul>
+      <div class="link-row">
+        <a href="https://github.com/MohsenBah/AIWall">Repository</a>
+        <a href="https://github.com/MohsenBah/AIWall-detections">Detections</a>
+        <a href="https://github.com/MohsenBah/AIWall-redteam">Red team</a>
+      </div>
+    </section>
+
+    <section id="medseclab" class="section project">
+      <div class="section-label">
+        <span class="mono">02</span>
+        <span>Portfolio</span>
+      </div>
+      <h2>MedSecLab</h2>
+      <p class="section-intro">
+        Reference architecture for securing clinical AI end-to-end —
+        <span class="mono inline-flow">attack → gateway → audit → SIEM → dashboard</span> —
+        using only synthetic healthcare data. PHI-aware filtering, MITRE ATLAS–mapped
+        detections, and a red-team program with remediated findings.
+      </p>
+      <div class="link-row">
+        <a href="https://github.com/MohsenBah/MedSecLab">Repository</a>
+      </div>
+    </section>
+
+    <section id="stack" class="section">
+      <div class="section-label">
+        <span class="mono">03</span>
+        <span>Stack</span>
+      </div>
+      <h2>Tools I work with</h2>
+      <dl class="stack-grid">
+        <div>
+          <dt>Backend &amp; security</dt>
+          <dd>Python, FastAPI, policy engines, audit logging, Docker</dd>
+        </div>
+        <div>
+          <dt>AI / LLM</dt>
+          <dd>Gateways &amp; routing, embeddings, vector search, privacy-aware filtering, PyTorch, NLP</dd>
+        </div>
+        <div>
+          <dt>Detection</dt>
+          <dd>Wazuh, Sigma, Grafana / Loki-style pipelines</dd>
+        </div>
+        <div>
+          <dt>Frontend</dt>
+          <dd>React, TypeScript, MUI, Refine, Vite</dd>
+        </div>
+        <div>
+          <dt>Data</dt>
+          <dd>SQL, Pandas, NumPy</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="section-label">
+        <span class="mono">04</span>
+        <span>Contact</span>
+      </div>
+      <h2>Get in touch</h2>
+      <p class="section-intro">Open to conversations about secure AI systems, LLM gateways, and detection engineering.</p>
+      <div class="contact-row">
+        <a href="https://www.linkedin.com/in/mohsenba">LinkedIn</a>
+        <a href="https://github.com/MohsenBah">GitHub</a>
+        <a href="https://medium.com/@m.bahremani">Medium</a>
+        <a href="https://t.me/mohsenread">Telegram</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="y"></span> Mohsen Bahremani</p>
+    <p class="mono faint">mohsenbah.github.io</p>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
