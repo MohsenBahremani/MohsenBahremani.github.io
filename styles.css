@@ -14,7 +14,7 @@
   --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
   --sans: "Sora", "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
-  --max: 42rem;
+  --max: 44rem;
   --pad: clamp(1.25rem, 4vw, 2rem);
 }
 
@@ -90,7 +90,7 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: calc(var(--max) + 8rem);
+  max-width: var(--max);
   margin: 0 auto;
   padding: 1.25rem var(--pad);
 }
@@ -130,14 +130,13 @@ a:hover {
 /* Main */
 
 main {
-  max-width: calc(var(--max) + 8rem);
+  max-width: var(--max);
   margin: 0 auto;
   padding: 0 var(--pad) 4rem;
 }
 
 .hero {
   padding: clamp(3rem, 12vh, 5.5rem) 0 3.5rem;
-  max-width: var(--max);
   animation: rise 0.7s ease-out both;
 }
 
@@ -210,7 +209,6 @@ main {
 /* Sections */
 
 .section {
-  max-width: var(--max);
   padding: 2.75rem 0;
   border-top: 1px solid var(--line);
   animation: rise 0.7s ease-out both;
@@ -331,7 +329,7 @@ main {
 /* Footer */
 
 .site-footer {
-  max-width: calc(var(--max) + 8rem);
+  max-width: var(--max);
   margin: 0 auto;
   padding: 1.5rem var(--pad) 2.5rem;
   border-top: 1px solid var(--line);

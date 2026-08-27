@@ -4,8 +4,23 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mohsen Bahremani — Secure AI Systems</title>
-  <meta name="description" content="Mohsen Bahremani builds AI security gateways, LLM guardrails, and detection content. Creator of AIWall and MedSecLab." />
+  <meta name="description" content="I build AI security gateways, LLM guardrails, and detection content — creator of AIWall and MedSecLab." />
   <meta name="theme-color" content="#0c1219" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://mohsenbah.github.io/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mohsen Bahremani" />
+  <meta property="og:url" content="https://mohsenbah.github.io/" />
+  <meta property="og:title" content="Mohsen Bahremani — Secure AI Systems" />
+  <meta property="og:description" content="I build AI security gateways, LLM guardrails, and detection content — creator of AIWall and MedSecLab." />
+  <meta property="og:image" content="https://mohsenbah.github.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mohsen Bahremani — Secure AI Systems" />
+  <meta name="twitter:description" content="I build AI security gateways, LLM guardrails, and detection content — creator of AIWall and MedSecLab." />
+  <meta name="twitter:image" content="https://mohsenbah.github.io/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -73,11 +88,21 @@
       <p class="section-intro">
         Reference architecture for securing clinical AI end-to-end —
         <span class="mono inline-flow">attack → gateway → audit → SIEM → dashboard</span> —
-        using only synthetic healthcare data. PHI-aware filtering, MITRE ATLAS–mapped
-        detections, and a red-team program with remediated findings.
+        built and tested on synthetic healthcare data only.
       </p>
+      <ul class="capability-list">
+        <li>Hardened FastAPI gateway with RAG, PHI de-identification, and structured audit logging</li>
+        <li>10 Wazuh detection rules mapped to MITRE ATLAS, plus 3 Grafana dashboards</li>
+        <li>6 red-team attack classes — all detected; 2 gaps found and remediated</li>
+        <li>14 detection case-groups validated offline in CI</li>
+        <li>STRIDE threat model with every finding mapped to a control</li>
+        <li>Controls mapped to HIPAA §164.312, OWASP LLM Top 10, and NIST AI RMF</li>
+      </ul>
       <div class="link-row">
         <a href="https://github.com/MohsenBah/MedSecLab">Repository</a>
+        <a href="https://github.com/MohsenBah/clinical-ai-gateway">Gateway</a>
+        <a href="https://github.com/MohsenBah/clinical-ai-detections">Detections</a>
+        <a href="https://github.com/MohsenBah/clinical-ai-redteam">Red team</a>
       </div>
     </section>
 
