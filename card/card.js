@@ -1,7 +1,10 @@
-// Set after the API is deployed (e.g. "https://card-api.example.com"). Empty = analytics and lead form stay off.
+// Set after the API is deployed. Empty = analytics, live edits and the lead form stay off.
 const API_BASE = "https://card-api.netlabhome.com";
 
+const $ = (id) => document.getElementById(id);
 const src = (new URLSearchParams(location.search).get("s") || "direct").toLowerCase().slice(0, 24);
+const SAFE_URL = /^(https:\/\/|mailto:)/i;
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 24) || "link";
 
 function send(type, target) {
   if (!API_BASE) return;
@@ -14,15 +17,61 @@ function send(type, target) {
   }).catch(() => {});
 }
 
+// Content: live profile from the API, then the bundled card.json, then the HTML as shipped.
+async function getJSON(url, ms) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try {
+    const r = await fetch(url, { signal: ctl.signal, credentials: "omit" });
+    if (!r.ok) throw new Error(r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+
+function render(p) {
+  document.title = p.name + (p.role ? " — " + p.role : "");
+  $("name").textContent = p.name;
+  $("role").textContent = p.role;
+  $("pitch").textContent = p.pitch;
+  $("tags").replaceChildren(...p.tags.map((t) => { const li = document.createElement("li"); li.textContent = t; return li; }));
+  $("links").replaceChildren(...p.links.filter((l) => SAFE_URL.test(l.url)).map((l) => {
+    const a = document.createElement("a");
+    a.href = l.url;
+    a.dataset.track = "click";
+    a.dataset.target = slug(l.label);
+    if (l.url.startsWith("https://")) a.rel = "noopener";
+    const s = document.createElement("span"); s.textContent = l.label;
+    a.append(s);
+    if (l.sub) { const sm = document.createElement("small"); sm.textContent = l.sub; a.append(sm); }
+    return a;
+  }));
+  if (API_BASE) $("save").href = API_BASE + "/api/card.vcf";
+  $("exchange").dataset.enabled = p.show_exchange === false ? "0" : "1";
+  setExchange();
+}
+
+let apiUp = false;
+function setExchange() {
+  const ex = $("exchange");
+  ex.hidden = !(apiUp && ex.dataset.enabled !== "0");
+}
+
+(async () => {
+  let p = null;
+  if (API_BASE) { try { p = await getJSON(API_BASE + "/api/card", 4000); apiUp = true; } catch {} }
+  if (!p) { try { p = await getJSON("card.json", 4000); } catch {} }
+  if (p) render(p); else setExchange();
+})();
+
 send("view");
-document.querySelectorAll("[data-track]").forEach((el) =>
-  el.addEventListener("click", () => send(el.dataset.track, el.dataset.target)));
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-track]");
+  if (a) send(a.dataset.track, a.dataset.target);
+});
 
 if (API_BASE) {
-  const section = document.getElementById("exchange");
-  const form = document.getElementById("lead");
-  const status = document.getElementById("status");
-  section.hidden = false;
+  const form = $("lead");
+  const status = $("status");
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));

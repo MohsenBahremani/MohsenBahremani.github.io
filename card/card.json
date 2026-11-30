@@ -1,0 +1,35 @@
+{
+  "name": "Mohsen Bahremani",
+  "role": "Secure AI Systems",
+  "pitch": "I build gateways, policies, audit trails and detection content that make LLM traffic safer and more visible.",
+  "tags": [
+    "LLM security",
+    "Healthcare AI",
+    "Detection engineering",
+    "Self-hosted infra"
+  ],
+  "links": [
+    {
+      "label": "LinkedIn",
+      "sub": "linkedin.com/in/mohsenbaremani",
+      "url": "https://www.linkedin.com/in/mohsenbaremani/"
+    },
+    {
+      "label": "GitHub",
+      "sub": "AIWall · MedSecLab",
+      "url": "https://github.com/MohsenBahremani"
+    },
+    {
+      "label": "Portfolio",
+      "sub": "mohsenbahremani.github.io",
+      "url": "https://mohsenbahremani.github.io/"
+    },
+    {
+      "label": "Email",
+      "sub": "Mohsen.Bahremani@proton.me",
+      "url": "mailto:Mohsen.Bahremani@proton.me"
+    }
+  ],
+  "email": "Mohsen.Bahremani@proton.me",
+  "show_exchange": true
+}

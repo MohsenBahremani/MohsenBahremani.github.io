@@ -14,8 +14,7 @@ body{margin:0;min-height:100svh;background:var(--bg);color:var(--ink);font:400 1
   background-image:radial-gradient(60rem 30rem at 50% -10%,var(--accent-soft),transparent 70%)}
 .card{width:100%;max-width:26rem;display:flex;flex-direction:column;gap:1.25rem;padding-top:1rem}
 .id{display:flex;gap:1rem;align-items:center}
-.mark{flex:none;width:3.75rem;height:3.75rem;border-radius:1rem;display:grid;place-items:center;
-  background:var(--accent);color:var(--accent-ink);font:600 1.15rem var(--mono);letter-spacing:.04em}
+.avatar{flex:none;width:4.5rem;height:4.5rem;border-radius:50%;object-fit:cover;border:2px solid var(--accent);background:var(--elev2)}
 h1{margin:0;font-size:1.5rem;line-height:1.2;font-weight:600;letter-spacing:-.01em}
 .role{margin:.15rem 0 0;font:500 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .pitch{margin:0;color:var(--muted);font-size:.95rem}
