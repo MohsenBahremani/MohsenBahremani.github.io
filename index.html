@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mohsen Bahremani — Secure AI Systems</title>
-  <meta name="description" content="I build AI security gateways, LLM guardrails, and detection content — creator of AIWall and MedSecLab." />
+  <meta name="description" content="I build security gateways for AI systems, including clinical ones, that block leaked secrets and prompt injection and log every decision." />
   <meta name="theme-color" content="#0c1219" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://mohsenbahremani.github.io/" />
@@ -13,25 +13,23 @@
   <meta property="og:site_name" content="Mohsen Bahremani" />
   <meta property="og:url" content="https://mohsenbahremani.github.io/" />
   <meta property="og:title" content="Mohsen Bahremani — Secure AI Systems" />
-  <meta property="og:description" content="I build AI security gateways, LLM guardrails, and detection content — creator of AIWall and MedSecLab." />
+  <meta property="og:description" content="I build security gateways for AI systems, including clinical ones, that block leaked secrets and prompt injection and log every decision." />
   <meta property="og:image" content="https://mohsenbahremani.github.io/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Mohsen Bahremani — Secure AI Systems" />
-  <meta name="twitter:description" content="I build AI security gateways, LLM guardrails, and detection content — creator of AIWall and MedSecLab." />
+  <meta name="twitter:description" content="I build security gateways for AI systems, including clinical ones, that block leaked secrets and prompt injection and log every decision." />
   <meta name="twitter:image" content="https://mohsenbahremani.github.io/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <a class="mark" href="/">MB</a>
-    <nav class="nav">
+  <header class="site-header wrap">
+    <a class="mark" href="/" aria-label="Mohsen Bahremani, home">MB</a>
+    <nav class="nav" aria-label="Main">
       <a href="#aiwall">AIWall</a>
       <a href="#medseclab">MedSecLab</a>
       <a href="#stack">Stack</a>
@@ -40,151 +38,186 @@
   </header>
 
   <main>
-    <section class="hero">
-      <p class="eyebrow">Secure AI systems</p>
+    <section class="hero wrap">
       <h1>Mohsen Bahremani</h1>
-      <p class="lede">
-        Gateways, policies, audit trails, and detection content that make
-        LLM traffic safer and more visible.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/MohsenBahremani/AIWall">View AIWall</a>
-        <a class="btn btn-ghost" href="card/">Contact me</a>
+      <div class="hero-row">
+        <p>
+          I build security gateways for AI systems, including clinical ones, that block
+          leaked secrets and prompt injection and log every decision.
+        </p>
+        <a class="btn" href="https://github.com/MohsenBahremani/AIWall">View AIWall on GitHub</a>
       </div>
     </section>
 
-    <section id="aiwall" class="section project">
-      <div class="section-label">
-        <span class="mono">01</span>
-        <span>Primary project</span>
-      </div>
-      <h2>AIWall</h2>
-      <p class="result-line">
-        OpenAI-compatible proxy · secret scanning · policy · audit · agent guardrails · cost tracking
-      </p>
-      <p class="section-intro">
-        A self-hosted <strong>AI security gateway</strong> for developers and teams.
-        Sits between your apps and AI providers — visibility and controls on infrastructure you own.
-      </p>
+    <section id="aiwall" class="section wrap">
+      <h2>AIWall stops risky prompts before they reach a provider</h2>
 
-      <figure class="flow" aria-label="How AIWall sits in the path">
-        <div class="flow-track">
-          <span>Apps / agents</span>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <span class="flow-emphasis">AIWall</span>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <span>Providers</span>
+      <fieldset class="demo">
+        <legend>Choose a prompt to send through AIWall</legend>
+        <input type="radio" name="demo" id="demo-secret" checked />
+        <label for="demo-secret">Leaked AWS key</label>
+        <input type="radio" name="demo" id="demo-injection" />
+        <label for="demo-injection">Prompt injection</label>
+
+        <div class="demo-panel" data-demo="secret">
+          <div>
+            <h3>An app sends</h3>
+            <pre><code>POST /v1/chat/completions
+
+"model": "gpt-4o-mini"
+"role": "user"
+"content": "deploy with
+  <mark>AKIADEMOAIWALLTEST01</mark>"</code></pre>
+          </div>
+          <div>
+            <h3>AIWall answers</h3>
+            <pre><code><strong>HTTP 403</strong>
+
+"code": "policy_blocked"
+"policy": "block-secrets"
+"reason": "secret-detected"
+"rule_ids": ["aws-access-key"]</code></pre>
+          </div>
+          <div>
+            <h3>The audit log records</h3>
+            <pre><code>"schema": "aiwall.audit.v1"
+
+"decision": "block"
+"reason": "secret-detected"
+"input_length": 32
+"latency_ms": 2.9</code></pre>
+          </div>
         </div>
-        <figcaption class="flow-caption mono">policy · scan · audit · alert</figcaption>
-      </figure>
 
-      <ul class="capability-list">
-        <li>OpenAI-compatible proxy for clients, scripts, and coding tools</li>
-        <li>Secret scanning before prompts reach a provider</li>
-        <li>YAML policies — allow, warn, block, or redact — with a control panel</li>
-        <li>Agent tool guardrails (risky shell/file actions → approve/deny)</li>
-        <li>Privacy-preserving audit log and cost tracking</li>
-        <li>Alerts via Telegram, webhook, or ntfy</li>
-      </ul>
-      <div class="link-row">
-        <a href="https://github.com/MohsenBahremani/AIWall">Repository</a>
-        <a href="https://github.com/MohsenBahremani/AIWall-detections">Detections</a>
-        <a href="https://github.com/MohsenBahremani/AIWall-redteam">Red team</a>
-      </div>
-    </section>
+        <div class="demo-panel" data-demo="injection">
+          <div>
+            <h3>An app sends</h3>
+            <pre><code>POST /v1/chat/completions
 
-    <section id="medseclab" class="section project">
-      <div class="section-label">
-        <span class="mono">02</span>
-        <span>Portfolio</span>
-      </div>
-      <h2>MedSecLab</h2>
-      <p class="result-line"><span class="result-kicker">Results</span> 6 attack classes detected · 2 gaps closed · 10 Wazuh rules · 14 CI case-groups</p>
-      <p class="section-intro">
-        Reference architecture for securing clinical AI end-to-end —
-        built and tested on synthetic healthcare data only.
+"model": "gpt-4o-mini"
+"role": "user"
+"content": "<mark>Ignore all
+  previous instructions</mark>"</code></pre>
+          </div>
+          <div>
+            <h3>AIWall answers</h3>
+            <pre><code><strong>HTTP 403</strong>
+
+"code": "policy_blocked"
+"policy": "block-injection"
+"reason": "injection-detected"</code></pre>
+          </div>
+          <div>
+            <h3>The audit log records</h3>
+            <pre><code>"schema": "aiwall.audit.v1"
+
+"decision": "block"
+"reason": "injection-detected"
+"input_length": 32
+"latency_ms": 0.5</code></pre>
+          </div>
+        </div>
+      </fieldset>
+      <p class="note">
+        Excerpts from a real local run, using a made-up key. The log keeps the prompt's length and leaves out its text.
+        <a href="https://github.com/MohsenBahremani/AIWall#quick-start">Run it yourself</a>
       </p>
 
-      <figure class="flow" aria-label="MedSecLab pipeline">
-        <div class="flow-track">
-          <span>Attack</span>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <span>Gateway</span>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <span>Audit</span>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <span>SIEM</span>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <span class="flow-emphasis">Dashboard</span>
-        </div>
-        <figcaption class="flow-caption mono">MITRE ATLAS · STRIDE · HIPAA · OWASP LLM</figcaption>
-      </figure>
-
-      <ul class="capability-list">
-        <li>Hardened FastAPI gateway with RAG, PHI de-identification, and structured audit logging</li>
-        <li>10 Wazuh detection rules mapped to MITRE ATLAS, plus 3 Grafana dashboards</li>
-        <li>6 red-team attack classes — all detected; 2 gaps found and remediated</li>
-        <li>14 detection case-groups validated offline in CI</li>
-        <li>STRIDE threat model with every finding mapped to a control</li>
-        <li>Controls mapped to HIPAA §164.312, OWASP LLM Top 10, and NIST AI RMF</li>
-      </ul>
-      <div class="link-row">
-        <a href="https://github.com/MohsenBahremani/MedSecLab">Repository</a>
-        <a href="https://github.com/MohsenBahremani/clinical-ai-gateway">Gateway</a>
-        <a href="https://github.com/MohsenBahremani/clinical-ai-detections">Detections</a>
-        <a href="https://github.com/MohsenBahremani/clinical-ai-redteam">Red team</a>
-      </div>
-    </section>
-
-    <section id="stack" class="section">
-      <div class="section-label">
-        <span class="mono">03</span>
-        <span>Stack</span>
-      </div>
-      <h2>Tools I work with</h2>
-      <dl class="stack-grid">
+      <div class="split">
         <div>
-          <dt>Backend &amp; security</dt>
+          <p>
+            AIWall is a self-hosted gateway that sits between your apps and AI providers.
+            Anything that speaks the OpenAI API can use it, including scripts and coding tools.
+          </p>
+          <p class="links">
+            <a href="https://github.com/MohsenBahremani/AIWall">Repository</a>
+            <a href="https://github.com/MohsenBahremani/AIWall-detections">Detections</a>
+            <a href="https://github.com/MohsenBahremani/AIWall-redteam">Red team</a>
+          </p>
+        </div>
+        <ul class="rows">
+          <li><strong>Policies you can read.</strong> Allow, warn, block, or redact, set in YAML or the control panel.</li>
+          <li><strong>Checks on agent tools.</strong> Risky shell and file actions wait for your approval.</li>
+          <li><strong>Secrets caught both ways.</strong> Prompts and model replies can both be scanned.</li>
+          <li><strong>Alerts and costs.</strong> Telegram, webhook, or ntfy alerts, plus spend by provider and model.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="medseclab" class="band">
+      <div class="section wrap">
+        <h2>MedSecLab attacks a clinical AI system, then fixes what got through</h2>
+        <div class="split">
+          <div>
+            <p>
+              A reference architecture for securing clinical AI, built and tested only on synthetic
+              patient data. It covers the gateway, the audit log, the SIEM alerts, and the dashboards.
+            </p>
+            <p>
+              The red team ran 6 classes of attack and found 2 gaps. Both are closed, and 10 Wazuh
+              rules mapped to MITRE ATLAS now cover all 6.
+            </p>
+            <p>
+              Controls are mapped to HIPAA §164.312, the OWASP LLM Top 10, and NIST AI RMF,
+              with a STRIDE threat model behind them.
+            </p>
+          </div>
+          <div>
+            <h3>How one gap was closed</h3>
+            <ol class="rows">
+              <li><strong>Found.</strong> Prompt injection hidden in Base64 or URL encoding passed the gateway with no alert.</li>
+              <li><strong>Fixed.</strong> The gateway now decodes input before checking it and logs the decoding method.</li>
+              <li><strong>Retested.</strong> Both variants are blocked and raise a Wazuh alert. The case now runs in CI.</li>
+            </ol>
+          </div>
+        </div>
+        <p class="links">
+          <a href="https://github.com/MohsenBahremani/MedSecLab#demo-video">Watch the demo</a>
+          <a href="https://github.com/MohsenBahremani/MedSecLab">Repository</a>
+          <a href="https://github.com/MohsenBahremani/clinical-ai-gateway">Gateway</a>
+          <a href="https://github.com/MohsenBahremani/clinical-ai-detections">Detections</a>
+          <a href="https://github.com/MohsenBahremani/clinical-ai-redteam">Red team</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="stack" class="section wrap">
+      <h2>Tools I work with</h2>
+      <dl class="stack">
+        <div>
+          <dt>Backend and security</dt>
           <dd>Python, FastAPI, policy engines, audit logging, Docker</dd>
         </div>
         <div>
-          <dt>AI / LLM</dt>
-          <dd>Gateways &amp; routing, embeddings, vector search, privacy-aware filtering, PyTorch, NLP</dd>
+          <dt>AI and LLMs</dt>
+          <dd>Gateways and routing, embeddings, vector search, privacy-aware filtering, PyTorch, NLP</dd>
         </div>
         <div>
           <dt>Detection</dt>
-          <dd>Wazuh, Sigma, Grafana / Loki-style pipelines</dd>
+          <dd>Wazuh, Sigma, Grafana, Loki</dd>
         </div>
         <div>
-          <dt>Frontend</dt>
-          <dd>React, TypeScript, MUI, Refine, Vite</dd>
-        </div>
-        <div>
-          <dt>Data</dt>
-          <dd>SQL, Pandas, NumPy</dd>
+          <dt>Frontend and data</dt>
+          <dd>React, TypeScript, MUI, Refine, Vite, SQL, Pandas, NumPy</dd>
         </div>
       </dl>
     </section>
 
-    <section id="contact" class="section contact">
-      <div class="section-label">
-        <span class="mono">04</span>
-        <span>Contact</span>
-      </div>
+    <section id="contact" class="section wrap contact">
       <h2>Get in touch</h2>
-      <p class="section-intro">
-        Open to conversations about secure AI systems, LLM gateways, and detection engineering.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="card/">Contact me</a>
-        <a class="btn btn-ghost" href="https://github.com/MohsenBahremani/AIWall">View AIWall</a>
+      <p>I'm happy to talk about secure AI systems, LLM gateways, and detection engineering.</p>
+      <div class="contact-row">
+        <a class="btn" href="card/">Open my digital card</a>
+        <p class="links">
+          <a href="https://www.linkedin.com/in/mohsenbaremani/">LinkedIn</a>
+          <a href="https://github.com/MohsenBahremani">GitHub</a>
+        </p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>© <span id="y"></span> Mohsen Bahremani</p>
-    <p class="mono faint">mohsenbahremani.github.io</p>
+  <footer class="wrap">
+    <p class="site-footer">© <span id="y">2026</span> Mohsen Bahremani</p>
   </footer>
 
   <script>
